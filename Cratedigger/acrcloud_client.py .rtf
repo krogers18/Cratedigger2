@@ -1,0 +1,291 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\fnil\fcharset0 Menlo-Italic;}
+{\colortbl;\red255\green255\blue255;\red111\green143\blue180;\red23\green25\blue29;\red104\green116\blue144;
+\red231\green235\blue241;\red126\green175\blue173;\red147\green179\blue121;\red119\green179\blue197;\red207\green214\blue228;
+\red229\green193\blue121;\red59\green68\blue87;\red114\green132\blue174;\red164\green121\blue157;}
+{\*\expandedcolortbl;;\cssrgb\c50588\c63137\c75686;\cssrgb\c11765\c12941\c15294;\cssrgb\c48235\c53333\c63137;
+\cssrgb\c92549\c93725\c95686;\cssrgb\c56078\c73725\c73333;\cssrgb\c63922\c74510\c54902;\cssrgb\c53333\c75294\c81569;\cssrgb\c84706\c87059\c91373;
+\cssrgb\c92157\c79608\c54510;\cssrgb\c29804\c33725\c41569;\cssrgb\c52157\c59216\c73725;\cssrgb\c70588\c55686\c67843;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 import\cf4 \strokec4  os\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  base64\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  hmac\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  hashlib\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  time\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  json\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 import\cf4 \strokec4  requests\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 from\cf4 \strokec4  typing \cf2 \strokec2 import\cf4 \strokec4  Dict\cf5 \strokec5 ,\cf4 \strokec4  Optional\cf5 \strokec5 ,\cf4 \strokec4  List\cf4 \cb1 \strokec4 \
+\cf2 \cb3 \strokec2 from\cf4 \strokec4  dotenv \cf2 \strokec2 import\cf4 \strokec4  load_dotenv\cf4 \cb1 \strokec4 \
+\
+\cf2 \cb3 \strokec2 class\cf4 \strokec4  \cf6 \strokec6 ACRCloudClient\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4     \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7     Client for ACRCloud music recognition API\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7     \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 __init__\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 host\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf4 \strokec4  \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 None\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 access_key\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf4 \strokec4  \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 None\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 access_secret\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf4 \strokec4  \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 None\cf5 \strokec5 ):\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Initialize ACRCloud client\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             host: ACRCloud host URL\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             access_key: ACRCloud access key\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             access_secret: ACRCloud access secret\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf8 \strokec8 load_dotenv\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 host \cf2 \strokec2 =\cf4 \strokec4  host \cf2 \strokec2 or\cf4 \strokec4  os\cf5 \strokec5 .\cf8 \strokec8 getenv\cf5 \strokec5 ('\cf7 \strokec7 ACRCLOUD_HOST\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 identify-eu-west-1.acrcloud.com\cf5 \strokec5 ')\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 access_key \cf2 \strokec2 =\cf4 \strokec4  access_key \cf2 \strokec2 or\cf4 \strokec4  os\cf5 \strokec5 .\cf8 \strokec8 getenv\cf5 \strokec5 ('\cf7 \strokec7 ACRCLOUD_ACCESS_KEY\cf5 \strokec5 ')\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 access_secret \cf2 \strokec2 =\cf4 \strokec4  access_secret \cf2 \strokec2 or\cf4 \strokec4  os\cf5 \strokec5 .\cf8 \strokec8 getenv\cf5 \strokec5 ('\cf7 \strokec7 ACRCLOUD_ACCESS_SECRET\cf5 \strokec5 ')\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 timeout \cf2 \strokec2 =\cf4 \strokec4  \cf8 \strokec8 int\cf5 \strokec5 (\cf8 \strokec8 os\cf5 \strokec5 .\cf8 \strokec8 getenv\cf5 \strokec5 ('\cf7 \strokec7 ACRCLOUD_TIMEOUT\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 10\cf5 \strokec5 '))\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 if\cf4 \strokec4  \cf2 \strokec2 not\cf4 \strokec4  \cf8 \strokec8 all\cf5 \strokec5 ([\cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_key\cf5 \strokec5 ,\cf8 \strokec8  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_secret\cf5 \strokec5 ]):\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 raise\cf4 \strokec4  \cf6 \strokec6 ValueError\cf5 \strokec5 ("\cf7 \strokec7 ACRCloud credentials not found. Please set ACRCLOUD_ACCESS_KEY and ACRCLOUD_ACCESS_SECRET in your environment variables.\cf5 \strokec5 ")\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 _build_signature\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 http_method\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 uri\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 access_key\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 ,\cf4 \strokec4  \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                         \cf9 \strokec9 access_secret\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 timestamp\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 )\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Build signature for ACRCloud API authentication\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             http_method: HTTP method (GET, POST, etc.)\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             uri: Request URI\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             access_key: Access key\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             access_secret: Access secret\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             timestamp: Timestamp string\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             Signature string\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         sign_str \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf10 \strokec10 \\n\cf5 \strokec5 '.\cf8 \strokec8 join\cf5 \strokec5 ([\cf8 \strokec8 http_method\cf5 \strokec5 ,\cf8 \strokec8  uri\cf5 \strokec5 ,\cf8 \strokec8  access_key\cf5 \strokec5 ,\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 audio\cf5 \strokec5 ',\cf8 \strokec8  timestamp\cf5 \strokec5 ])\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         sign \cf2 \strokec2 =\cf4 \strokec4  base64\cf5 \strokec5 .\cf8 \strokec8 b64encode\cf5 \strokec5 (\cf8 \strokec8 hmac\cf5 \strokec5 .\cf8 \strokec8 new\cf5 \strokec5 (\cf8 \strokec8 access_secret\cf5 \strokec5 .\cf8 \strokec8 encode\cf5 \strokec5 ('\cf7 \strokec7 ascii\cf5 \strokec5 '),\cf8 \strokec8  \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8                                         sign_str\cf5 \strokec5 .\cf8 \strokec8 encode\cf5 \strokec5 ('\cf7 \strokec7 ascii\cf5 \strokec5 '),\cf8 \strokec8  \cf4 \cb1 \strokec4 \
+\cf8 \cb3 \strokec8                                         \cf9 \strokec9 digestmod\cf2 \strokec2 =\cf8 \strokec8 hashlib\cf5 \strokec5 .\cf8 \strokec8 sha1\cf5 \strokec5 ).\cf8 \strokec8 digest\cf5 \strokec5 ()).\cf8 \strokec8 decode\cf5 \strokec5 ('\cf7 \strokec7 ascii\cf5 \strokec5 ')\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf2 \strokec2 return\cf4 \strokec4  sign\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 identify_audio\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 audio_data\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 bytes\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 audio_format\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf4 \strokec4  \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 wav\cf5 \strokec5 ')\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  Dict\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Identify audio using ACRCloud\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             audio_data: Audio data as bytes\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             audio_format: Audio format (wav, mp3, etc.)\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             API response as dictionary\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         http_method \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 POST\cf5 \strokec5 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         uri \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 /v1/identify\cf5 \strokec5 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         timestamp \cf2 \strokec2 =\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 (\cf8 \strokec8 int\cf5 \strokec5 (\cf8 \strokec8 time\cf5 \strokec5 .\cf8 \strokec8 time\cf5 \strokec5 ()))\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Build signature
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         sign \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 _build_signature\cf5 \strokec5 (\cf8 \strokec8 http_method\cf5 \strokec5 ,\cf8 \strokec8  uri\cf5 \strokec5 ,\cf8 \strokec8  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_key\cf5 \strokec5 ,\cf8 \strokec8  \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8                                    \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_secret\cf5 \strokec5 ,\cf8 \strokec8  timestamp\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Prepare headers
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         headers \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 \{\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 access-key\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 access_key\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 signature\cf5 \strokec5 ':\cf4 \strokec4  sign\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 timestamp\cf5 \strokec5 ':\cf4 \strokec4  timestamp\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 content-type\cf5 \strokec5 ':\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 audio/\cf5 \strokec5 '\cf4 \strokec4  \cf2 \strokec2 +\cf4 \strokec4  audio_format\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 \}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Make request
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         url \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 'https://\cf10 \strokec10 \{\cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 host\cf10 \strokec10 \}\{\cf4 \strokec4 uri\cf10 \strokec10 \}\cf7 \strokec7 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 try\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             response \cf2 \strokec2 =\cf4 \strokec4  requests\cf5 \strokec5 .\cf8 \strokec8 post\cf5 \strokec5 (\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8                 url\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf8 \cb3 \strokec8                 \cf9 \strokec9 headers\cf2 \strokec2 =\cf8 \strokec8 headers\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf8 \cb3 \strokec8                 \cf9 \strokec9 data\cf2 \strokec2 =\cf8 \strokec8 audio_data\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf8 \cb3 \strokec8                 \cf9 \strokec9 timeout\cf2 \strokec2 =self\cf5 \strokec5 .\cf8 \strokec8 timeout\cf4 \cb1 \strokec4 \
+\cf8 \cb3 \strokec8             \cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4             response\cf5 \strokec5 .\cf8 \strokec8 raise_for_status\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  response\cf5 \strokec5 .\cf8 \strokec8 json\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 except\cf4 \strokec4  requests\cf5 \strokec5 .\cf4 \strokec4 exceptions\cf5 \strokec5 .\cf4 \strokec4 RequestException \cf2 \strokec2 as\cf4 \strokec4  e\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf8 \strokec8 print\cf5 \strokec5 (\cf2 \strokec2 f\cf7 \strokec7 "Error making request to ACRCloud: \cf10 \strokec10 \{\cf8 \strokec8 e\cf10 \strokec10 \}\cf7 \strokec7 "\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 status\cf5 \strokec5 ':\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 code\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 -\cf13 \strokec13 1\cf5 \strokec5 ,\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 msg\cf5 \strokec5 ':\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 (\cf8 \strokec8 e\cf5 \strokec5 )\}\}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 identify_audio_file\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 file_path\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 )\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  Dict\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Identify audio from file\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             file_path: Path to audio file\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             API response as dictionary\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf2 \strokec2 try\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 with\cf4 \strokec4  \cf8 \strokec8 open\cf5 \strokec5 (\cf8 \strokec8 file_path\cf5 \strokec5 ,\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 rb\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 as\cf4 \strokec4  f\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                 audio_data \cf2 \strokec2 =\cf4 \strokec4  f\cf5 \strokec5 .\cf8 \strokec8 read\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Determine format from file extension
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             file_ext \cf2 \strokec2 =\cf4 \strokec4  os\cf5 \strokec5 .\cf4 \strokec4 path\cf5 \strokec5 .\cf8 \strokec8 splitext\cf5 \strokec5 (\cf8 \strokec8 file_path\cf5 \strokec5 )[\cf13 \strokec13 1\cf5 \strokec5 ].\cf8 \strokec8 lower\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             audio_format \cf2 \strokec2 =\cf4 \strokec4  file_ext\cf5 \strokec5 [\cf13 \strokec13 1\cf5 \strokec5 :]\cf4 \strokec4  \cf2 \strokec2 if\cf4 \strokec4  file_ext \cf2 \strokec2 else\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 wav\cf5 \strokec5 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 identify_audio\cf5 \strokec5 (\cf8 \strokec8 audio_data\cf5 \strokec5 ,\cf8 \strokec8  audio_format\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 except\cf4 \strokec4  \cf6 \strokec6 FileNotFoundError\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 status\cf5 \strokec5 ':\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 code\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 -\cf13 \strokec13 1\cf5 \strokec5 ,\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 msg\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 'File not found: \cf10 \strokec10 \{\cf4 \strokec4 file_path\cf10 \strokec10 \}\cf7 \strokec7 '\cf5 \strokec5 \}\}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 except\cf4 \strokec4  \cf6 \strokec6 Exception\cf4 \strokec4  \cf2 \strokec2 as\cf4 \strokec4  e\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 status\cf5 \strokec5 ':\cf4 \strokec4  \cf5 \strokec5 \{'\cf7 \strokec7 code\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 -\cf13 \strokec13 1\cf5 \strokec5 ,\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 msg\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 'Error reading file: \cf10 \strokec10 \{\cf4 \strokec4 e\cf10 \strokec10 \}\cf7 \strokec7 '\cf5 \strokec5 \}\}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 parse_identification_result\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 result\cf5 \strokec5 :\cf4 \strokec4  Dict\cf5 \strokec5 )\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  List\cf5 \strokec5 [\cf4 \strokec4 Dict\cf5 \strokec5 ]:\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Parse ACRCloud identification result\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             result: Raw API response\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             List of parsed song matches\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         matches \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 []\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 if\cf4 \strokec4  result\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 status\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 \{\}).\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 code\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 ==\cf4 \strokec4  \cf13 \strokec13 0\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             metadata \cf2 \strokec2 =\cf4 \strokec4  result\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 metadata\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 \{\})\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             music \cf2 \strokec2 =\cf4 \strokec4  metadata\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 music\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 [])\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 for\cf4 \strokec4  song \cf2 \strokec2 in\cf4 \strokec4  music\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                 match \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 \{\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 title\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 title\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 '),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 artist\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 artists\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 [\{\}])[\cf13 \strokec13 0\cf5 \strokec5 ].\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 name\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 if\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 artists\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 else\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 ',\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 album\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 album\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 \{\}).\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 name\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 if\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 album\cf5 \strokec5 ')\cf4 \strokec4  \cf2 \strokec2 else\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 ',\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 release_date\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 release_date\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '\cf7 \strokec7 Unknown\cf5 \strokec5 '),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 play_offset_ms\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 play_offset_ms\cf5 \strokec5 ',\cf8 \strokec8  \cf13 \strokec13 0\cf5 \strokec5 ),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 sample_begin_time_offset_ms\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 sample_begin_time_offset_ms\cf5 \strokec5 ',\cf8 \strokec8  \cf13 \strokec13 0\cf5 \strokec5 ),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 sample_end_time_offset_ms\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 sample_end_time_offset_ms\cf5 \strokec5 ',\cf8 \strokec8  \cf13 \strokec13 0\cf5 \strokec5 ),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 score\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 score\cf5 \strokec5 ',\cf8 \strokec8  \cf13 \strokec13 0\cf5 \strokec5 ),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 acrid\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 acrid\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 ''),\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 genres\cf5 \strokec5 ':\cf4 \strokec4  \cf5 \strokec5 [\cf4 \strokec4 genre\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 name\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 '')\cf4 \strokec4  \cf2 \strokec2 for\cf4 \strokec4  genre \cf2 \strokec2 in\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 genres\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 [])],\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                     \cf5 \strokec5 '\cf7 \strokec7 external_ids\cf5 \strokec5 ':\cf4 \strokec4  song\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 ('\cf7 \strokec7 external_ids\cf5 \strokec5 ',\cf8 \strokec8  \cf5 \strokec5 \{\})\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                 \cf5 \strokec5 \}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4                 matches\cf5 \strokec5 .\cf8 \strokec8 append\cf5 \strokec5 (\cf8 \strokec8 match\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 return\cf4 \strokec4  matches\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 get_song_info\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 acrid\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 )\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  Optional\cf5 \strokec5 [\cf4 \strokec4 Dict\cf5 \strokec5 ]:\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Get detailed song information by ACR ID\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             acrid: ACR ID of the song\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             Song information dictionary\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         http_method \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 GET\cf5 \strokec5 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         uri \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 '/v1/metadata?acrid=\cf10 \strokec10 \{\cf4 \strokec4 acrid\cf10 \strokec10 \}\cf7 \strokec7 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         timestamp \cf2 \strokec2 =\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 (\cf8 \strokec8 int\cf5 \strokec5 (\cf8 \strokec8 time\cf5 \strokec5 .\cf8 \strokec8 time\cf5 \strokec5 ()))\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Build signature
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         sign \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 _build_signature\cf5 \strokec5 (\cf8 \strokec8 http_method\cf5 \strokec5 ,\cf8 \strokec8  uri\cf5 \strokec5 ,\cf8 \strokec8  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_key\cf5 \strokec5 ,\cf8 \strokec8  \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8                                    \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_secret\cf5 \strokec5 ,\cf8 \strokec8  timestamp\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Prepare headers
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         headers \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 \{\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 access-key\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 access_key\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 signature\cf5 \strokec5 ':\cf4 \strokec4  sign\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 timestamp\cf5 \strokec5 ':\cf4 \strokec4  timestamp\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 \}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Make request
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         url \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 'https://\cf10 \strokec10 \{\cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 host\cf10 \strokec10 \}\{\cf4 \strokec4 uri\cf10 \strokec10 \}\cf7 \strokec7 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 try\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             response \cf2 \strokec2 =\cf4 \strokec4  requests\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 (\cf8 \strokec8 url\cf5 \strokec5 ,\cf8 \strokec8  \cf9 \strokec9 headers\cf2 \strokec2 =\cf8 \strokec8 headers\cf5 \strokec5 ,\cf8 \strokec8  \cf9 \strokec9 timeout\cf2 \strokec2 =self\cf5 \strokec5 .\cf8 \strokec8 timeout\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             response\cf5 \strokec5 .\cf8 \strokec8 raise_for_status\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  response\cf5 \strokec5 .\cf8 \strokec8 json\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 except\cf4 \strokec4  requests\cf5 \strokec5 .\cf4 \strokec4 exceptions\cf5 \strokec5 .\cf4 \strokec4 RequestException \cf2 \strokec2 as\cf4 \strokec4  e\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf8 \strokec8 print\cf5 \strokec5 (\cf2 \strokec2 f\cf7 \strokec7 "Error getting song info: \cf10 \strokec10 \{\cf8 \strokec8 e\cf10 \strokec10 \}\cf7 \strokec7 "\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf2 \strokec2 None\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4     \cf2 \strokec2 def\cf4 \strokec4  \cf8 \strokec8 search_songs\cf5 \strokec5 (\cf2 \strokec2 self\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 query\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 ,\cf4 \strokec4  \cf9 \strokec9 limit\cf5 \strokec5 :\cf4 \strokec4  \cf8 \strokec8 int\cf4 \strokec4  \cf2 \strokec2 =\cf4 \strokec4  \cf13 \strokec13 10\cf5 \strokec5 )\cf4 \strokec4  \cf5 \strokec5 ->\cf4 \strokec4  List\cf5 \strokec5 [\cf4 \strokec4 Dict\cf5 \strokec5 ]:\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7         Search for songs by title or artist\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Args:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             query: Search query\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             limit: Maximum number of results\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             \cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         Returns:\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7             List of song matches\cf4 \cb1 \strokec4 \
+\cf7 \cb3 \strokec7         \cf5 \strokec5 """\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         http_method \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 '\cf7 \strokec7 GET\cf5 \strokec5 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         uri \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 '/v1/search?query=\cf10 \strokec10 \{\cf4 \strokec4 query\cf10 \strokec10 \}\cf7 \strokec7 &limit=\cf10 \strokec10 \{\cf4 \strokec4 limit\cf10 \strokec10 \}\cf7 \strokec7 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         timestamp \cf2 \strokec2 =\cf4 \strokec4  \cf8 \strokec8 str\cf5 \strokec5 (\cf8 \strokec8 int\cf5 \strokec5 (\cf8 \strokec8 time\cf5 \strokec5 .\cf8 \strokec8 time\cf5 \strokec5 ()))\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Build signature
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         sign \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 _build_signature\cf5 \strokec5 (\cf8 \strokec8 http_method\cf5 \strokec5 ,\cf8 \strokec8  uri\cf5 \strokec5 ,\cf8 \strokec8  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_key\cf5 \strokec5 ,\cf8 \strokec8  \cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8                                    \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 access_secret\cf5 \strokec5 ,\cf8 \strokec8  timestamp\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\pard\pardeftab720\partightenfactor0
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Prepare headers
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         headers \cf2 \strokec2 =\cf4 \strokec4  \cf5 \strokec5 \{\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 access-key\cf5 \strokec5 ':\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 access_key\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 signature\cf5 \strokec5 ':\cf4 \strokec4  sign\cf5 \strokec5 ,\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf5 \strokec5 '\cf7 \strokec7 timestamp\cf5 \strokec5 ':\cf4 \strokec4  timestamp\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf5 \strokec5 \}\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         
+\f1\i \cf11 \strokec11 #\cf12 \strokec12  Make request
+\f0\i0 \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         url \cf2 \strokec2 =\cf4 \strokec4  \cf2 \strokec2 f\cf7 \strokec7 'https://\cf10 \strokec10 \{\cf2 \strokec2 self\cf5 \strokec5 .\cf4 \strokec4 host\cf10 \strokec10 \}\{\cf4 \strokec4 uri\cf10 \strokec10 \}\cf7 \strokec7 '\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 try\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             response \cf2 \strokec2 =\cf4 \strokec4  requests\cf5 \strokec5 .\cf8 \strokec8 get\cf5 \strokec5 (\cf8 \strokec8 url\cf5 \strokec5 ,\cf8 \strokec8  \cf9 \strokec9 headers\cf2 \strokec2 =\cf8 \strokec8 headers\cf5 \strokec5 ,\cf8 \strokec8  \cf9 \strokec9 timeout\cf2 \strokec2 =self\cf5 \strokec5 .\cf8 \strokec8 timeout\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             response\cf5 \strokec5 .\cf8 \strokec8 raise_for_status\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             result \cf2 \strokec2 =\cf4 \strokec4  response\cf5 \strokec5 .\cf8 \strokec8 json\cf5 \strokec5 ()\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf2 \strokec2 self\cf5 \strokec5 .\cf8 \strokec8 parse_identification_result\cf5 \strokec5 (\cf8 \strokec8 result\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4         \cf2 \strokec2 except\cf4 \strokec4  requests\cf5 \strokec5 .\cf4 \strokec4 exceptions\cf5 \strokec5 .\cf4 \strokec4 RequestException \cf2 \strokec2 as\cf4 \strokec4  e\cf5 \strokec5 :\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf8 \strokec8 print\cf5 \strokec5 (\cf2 \strokec2 f\cf7 \strokec7 "Error searching songs: \cf10 \strokec10 \{\cf8 \strokec8 e\cf10 \strokec10 \}\cf7 \strokec7 "\cf5 \strokec5 )\cf4 \cb1 \strokec4 \
+\cf4 \cb3 \strokec4             \cf2 \strokec2 return\cf4 \strokec4  \cf5 \strokec5 []\cf4 \cb1 \strokec4 \
+\
+}

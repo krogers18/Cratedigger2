@@ -1,0 +1,365 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2759
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Italic;\f1\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red59\green68\blue87;\red23\green25\blue29;\red114\green132\blue174;
+\red104\green116\blue144;\red231\green235\blue241;\red147\green179\blue121;\red111\green143\blue180;\red119\green179\blue197;
+\red164\green121\blue157;\red207\green214\blue228;\red229\green193\blue121;\red126\green175\blue173;}
+{\*\expandedcolortbl;;\cssrgb\c29804\c33725\c41569;\cssrgb\c11765\c12941\c15294;\cssrgb\c52157\c59216\c73725;
+\cssrgb\c48235\c53333\c63137;\cssrgb\c92549\c93725\c95686;\cssrgb\c63922\c74510\c54902;\cssrgb\c50588\c63137\c75686;\cssrgb\c53333\c75294\c81569;
+\cssrgb\c70588\c55686\c67843;\cssrgb\c84706\c87059\c91373;\cssrgb\c92157\c79608\c54510;\cssrgb\c56078\c73725\c73333;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\i\fs24 \cf2 \cb3 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 #\cf4 \strokec4 !/usr/bin/env python3
+\f1\i0 \cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf6 \cb3 \strokec6 """\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf7 \cb3 \strokec7 Example usage of the Song Frequency Analyzer and ACRCloud Matcher\cf5 \cb1 \strokec5 \
+\cf7 \cb3 \strokec7 This script demonstrates various ways to use the tool\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf6 \cb3 \strokec6 """\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 import\cf5 \strokec5  os\cf5 \cb1 \strokec5 \
+\cf8 \cb3 \strokec8 import\cf5 \strokec5  time\cf5 \cb1 \strokec5 \
+\cf8 \cb3 \strokec8 from\cf5 \strokec5  song_matcher \cf8 \strokec8 import\cf5 \strokec5  SongMatcher\cf5 \cb1 \strokec5 \
+\cf8 \cb3 \strokec8 from\cf5 \strokec5  audio_analyzer \cf8 \strokec8 import\cf5 \strokec5  AudioAnalyzer\cf5 \cb1 \strokec5 \
+\cf8 \cb3 \strokec8 from\cf5 \strokec5  acrcloud_client \cf8 \strokec8 import\cf5 \strokec5  ACRCloudClient\cf5 \cb1 \strokec5 \
+\
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_1_basic_recording\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 1: Basic audio recording and analysis\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 1: Basic Audio Recording and Analysis\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Initialize the song matcher
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         matcher \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 SongMatcher\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Record 5 seconds of audio
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Recording 5 seconds of audio...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         results \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 record_and_analyze\cf6 \strokec6 (\cf11 \strokec11 duration\cf8 \strokec8 =\cf10 \strokec10 5.0\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  results\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Generate and display report
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             report \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 generate_report\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  report\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Show top matches
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             matches \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 find_best_matches\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 if\cf5 \strokec5  matches\cf6 \strokec6 ['\cf7 \strokec7 recommendations\cf6 \strokec6 ']:\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf7 \strokec7 Top matches found:\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf8 \strokec8 for\cf5 \strokec5  i\cf6 \strokec6 ,\cf5 \strokec5  rec \cf8 \strokec8 in\cf5 \strokec5  \cf9 \strokec9 enumerate\cf6 \strokec6 (\cf9 \strokec9 matches\cf6 \strokec6 ['\cf7 \strokec7 recommendations\cf6 \strokec6 '][:\cf10 \strokec10 3\cf6 \strokec6 ]):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                     \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \{\cf9 \strokec9 i\cf8 \strokec8 +\cf10 \strokec10 1\cf12 \strokec12 \}\cf7 \strokec7 . \cf12 \strokec12 \{\cf9 \strokec9 rec\cf6 \strokec6 ['\cf7 \strokec7 title\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7  - \cf12 \strokec12 \{\cf9 \strokec9 rec\cf6 \strokec6 ['\cf7 \strokec7 artist\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7  (\cf12 \strokec12 \{\cf9 \strokec9 rec\cf6 \strokec6 ['\cf7 \strokec7 confidence\cf6 \strokec6 ']\cf8 \strokec8 :.1%\cf12 \strokec12 \}\cf7 \strokec7 )"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in example 1: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_2_audio_file_analysis\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 2: Analyze an audio file\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 2: Audio File Analysis\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Check if we have a sample audio file
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     sample_file \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 "\cf7 \strokec7 sample_song.mp3\cf6 \strokec6 "\cf5 \strokec5   
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  You would need to provide this
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 if\cf5 \strokec5  \cf8 \strokec8 not\cf5 \strokec5  os\cf6 \strokec6 .\cf5 \strokec5 path\cf6 \strokec6 .\cf9 \strokec9 exists\cf6 \strokec6 (\cf9 \strokec9 sample_file\cf6 \strokec6 ):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Sample file '\cf12 \strokec12 \{\cf9 \strokec9 sample_file\cf12 \strokec12 \}\cf7 \strokec7 ' not found."\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 To test this example, place an audio file named 'sample_song.mp3' in the current directory.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 return\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         matcher \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 SongMatcher\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Analyzing audio file: \cf12 \strokec12 \{\cf9 \strokec9 sample_file\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         results \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 analyze_audio_file\cf6 \strokec6 (\cf9 \strokec9 sample_file\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  results\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Save detailed report
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             report_file \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 "\cf7 \strokec7 sample_analysis_report.txt\cf6 \strokec6 "\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             report \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 generate_report\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 ,\cf9 \strokec9  report_file\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Detailed report saved to: \cf12 \strokec12 \{\cf9 \strokec9 report_file\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Save analysis plots
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             matcher\cf6 \strokec6 .\cf9 \strokec9 save_audio_analysis_plots\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 ,\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 sample_analysis_plots\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in example 2: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_3_frequency_analysis_only\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 3: Local frequency analysis without ACRCloud\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 3: Local Frequency Analysis Only\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Use AudioAnalyzer directly for local analysis
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         analyzer \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 AudioAnalyzer\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Record audio
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Recording 3 seconds for frequency analysis...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         audio_data \cf8 \strokec8 =\cf5 \strokec5  analyzer\cf6 \strokec6 .\cf9 \strokec9 record_audio\cf6 \strokec6 (\cf11 \strokec11 duration\cf8 \strokec8 =\cf10 \strokec10 3.0\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Perform analysis
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Performing frequency analysis...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         analysis \cf8 \strokec8 =\cf5 \strokec5  analyzer\cf6 \strokec6 .\cf9 \strokec9 analyze_audio\cf6 \strokec6 (\cf9 \strokec9 audio_data\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Display key features
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         features \cf8 \strokec8 =\cf5 \strokec5  analysis\cf6 \strokec6 ['\cf7 \strokec7 musical_features\cf6 \strokec6 ']\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Musical Features:"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  Tempo: \cf12 \strokec12 \{\cf9 \strokec9 features\cf6 \strokec6 ['\cf7 \strokec7 tempo\cf6 \strokec6 ']\cf8 \strokec8 :.1f\cf12 \strokec12 \}\cf7 \strokec7  BPM"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  Spectral Centroid: \cf12 \strokec12 \{\cf9 \strokec9 features\cf6 \strokec6 ['\cf7 \strokec7 spectral_centroid\cf6 \strokec6 ']\cf8 \strokec8 :.2f\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  Spectral Bandwidth: \cf12 \strokec12 \{\cf9 \strokec9 features\cf6 \strokec6 ['\cf7 \strokec7 spectral_bandwidth\cf6 \strokec6 ']\cf8 \strokec8 :.2f\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  Zero Crossing Rate: \cf12 \strokec12 \{\cf9 \strokec9 features\cf6 \strokec6 ['\cf7 \strokec7 zero_crossing_rate\cf6 \strokec6 ']\cf8 \strokec8 :.4f\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Show top peak frequencies
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Top Peak Frequencies:"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 for\cf5 \strokec5  i\cf6 \strokec6 ,\cf5 \strokec5  \cf6 \strokec6 (\cf5 \strokec5 freq\cf6 \strokec6 ,\cf5 \strokec5  mag\cf6 \strokec6 )\cf5 \strokec5  \cf8 \strokec8 in\cf5 \strokec5  \cf9 \strokec9 enumerate\cf6 \strokec6 (\cf9 \strokec9 analysis\cf6 \strokec6 ['\cf7 \strokec7 peak_frequencies\cf6 \strokec6 '][:\cf10 \strokec10 5\cf6 \strokec6 ]):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  \cf12 \strokec12 \{\cf9 \strokec9 i\cf8 \strokec8 +\cf10 \strokec10 1\cf12 \strokec12 \}\cf7 \strokec7 . \cf12 \strokec12 \{\cf9 \strokec9 freq\cf8 \strokec8 :8.1f\cf12 \strokec12 \}\cf7 \strokec7  Hz (magnitude: \cf12 \strokec12 \{\cf9 \strokec9 mag\cf8 \strokec8 :.3f\cf12 \strokec12 \}\cf7 \strokec7 )"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Save frequency spectrum plot
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         frequencies \cf8 \strokec8 =\cf5 \strokec5  analysis\cf6 \strokec6 ['\cf7 \strokec7 frequencies\cf6 \strokec6 ']\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         magnitudes \cf8 \strokec8 =\cf5 \strokec5  analysis\cf6 \strokec6 ['\cf7 \strokec7 magnitudes\cf6 \strokec6 ']\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         analyzer\cf6 \strokec6 .\cf9 \strokec9 plot_spectrum\cf6 \strokec6 (\cf9 \strokec9 frequencies\cf6 \strokec6 ,\cf9 \strokec9  magnitudes\cf6 \strokec6 ,\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 Local Analysis\cf6 \strokec6 ",\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 local_spectrum.png\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Frequency spectrum saved to: local_spectrum.png"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in example 3: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_4_acrcloud_search\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 4: ACRCloud search functionality\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 4: ACRCloud Search\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Initialize ACRCloud client
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         client \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 ACRCloudClient\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Search for a specific song
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         search_query \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 "\cf7 \strokec7 Bohemian Rhapsody Queen\cf6 \strokec6 "\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Searching for: \cf12 \strokec12 \{\cf9 \strokec9 search_query\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         results \cf8 \strokec8 =\cf5 \strokec5  client\cf6 \strokec6 .\cf9 \strokec9 search_songs\cf6 \strokec6 (\cf9 \strokec9 search_query\cf6 \strokec6 ,\cf9 \strokec9  \cf11 \strokec11 limit\cf8 \strokec8 =\cf10 \strokec10 5\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  results\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Found \cf12 \strokec12 \{\cf9 \strokec9 len\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 )\cf12 \strokec12 \}\cf7 \strokec7  matches:"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 for\cf5 \strokec5  i\cf6 \strokec6 ,\cf5 \strokec5  song \cf8 \strokec8 in\cf5 \strokec5  \cf9 \strokec9 enumerate\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 ):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \{\cf9 \strokec9 i\cf8 \strokec8 +\cf10 \strokec10 1\cf12 \strokec12 \}\cf7 \strokec7 . \cf12 \strokec12 \{\cf9 \strokec9 song\cf6 \strokec6 ['\cf7 \strokec7 title\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7  - \cf12 \strokec12 \{\cf9 \strokec9 song\cf6 \strokec6 ['\cf7 \strokec7 artist\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "   Album: \cf12 \strokec12 \{\cf9 \strokec9 song\cf6 \strokec6 ['\cf7 \strokec7 album\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "   Genres: \cf12 \strokec12 \{\cf6 \strokec6 '\cf7 \strokec7 , \cf6 \strokec6 '.\cf9 \strokec9 join\cf6 \strokec6 (\cf9 \strokec9 song\cf6 \strokec6 ['\cf7 \strokec7 genres\cf6 \strokec6 '])\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf9 \strokec9 print\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 else\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 No matches found.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in example 4: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_5_comparison_analysis\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 5: Compare two audio samples\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 5: Audio Comparison Analysis\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         matcher \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 SongMatcher\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Record first sample
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Recording first audio sample (5 seconds)...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         results1 \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 record_and_analyze\cf6 \strokec6 (\cf11 \strokec11 duration\cf8 \strokec8 =\cf10 \strokec10 5.0\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  \cf8 \strokec8 not\cf5 \strokec5  results1\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Failed to record first sample.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 return\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         time\cf6 \strokec6 .\cf9 \strokec9 sleep\cf6 \strokec6 (\cf10 \strokec10 2\cf6 \strokec6 )\cf5 \strokec5   
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Brief pause
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Record second sample
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Recording second audio sample (5 seconds)...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         results2 \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 record_and_analyze\cf6 \strokec6 (\cf11 \strokec11 duration\cf8 \strokec8 =\cf10 \strokec10 5.0\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  \cf8 \strokec8 not\cf5 \strokec5  results2\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Failed to record second sample.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 return\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Compare the two samples
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Comparing audio samples...\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         similarity \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf5 \strokec5 audio_analyzer\cf6 \strokec6 .\cf9 \strokec9 compare_spectra\cf6 \strokec6 (\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf9 \cb3 \strokec9             results1\cf6 \strokec6 ['\cf7 \strokec7 local_analysis\cf6 \strokec6 '],\cf9 \strokec9  \cf5 \cb1 \strokec5 \
+\cf9 \cb3 \strokec9             results2\cf6 \strokec6 ['\cf7 \strokec7 local_analysis\cf6 \strokec6 ']\cf5 \cb1 \strokec5 \
+\cf9 \cb3 \strokec9         \cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Spectral Similarity: \cf12 \strokec12 \{\cf9 \strokec9 similarity\cf8 \strokec8 :.3f\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  similarity \cf8 \strokec8 >\cf5 \strokec5  \cf10 \strokec10 0.8\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 The samples are very similar!\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 elif\cf5 \strokec5  similarity \cf8 \strokec8 >\cf5 \strokec5  \cf10 \strokec10 0.5\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 The samples are moderately similar.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 else\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 The samples are quite different.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in example 5: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 example_6_batch_analysis\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Example 6: Batch analysis of multiple files\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 EXAMPLE 6: Batch Analysis\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 *\cf9 \strokec9  \cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Look for audio files in current directory
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     audio_extensions \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 ['\cf7 \strokec7 .mp3\cf6 \strokec6 ',\cf5 \strokec5  \cf6 \strokec6 '\cf7 \strokec7 .wav\cf6 \strokec6 ',\cf5 \strokec5  \cf6 \strokec6 '\cf7 \strokec7 .flac\cf6 \strokec6 ',\cf5 \strokec5  \cf6 \strokec6 '\cf7 \strokec7 .m4a\cf6 \strokec6 ',\cf5 \strokec5  \cf6 \strokec6 '\cf7 \strokec7 .ogg\cf6 \strokec6 ']\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     audio_files \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 []\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 for\cf5 \strokec5  file \cf8 \strokec8 in\cf5 \strokec5  os\cf6 \strokec6 .\cf9 \strokec9 listdir\cf6 \strokec6 ('\cf7 \strokec7 .\cf6 \strokec6 '):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 if\cf5 \strokec5  \cf9 \strokec9 any\cf6 \strokec6 (\cf9 \strokec9 file\cf6 \strokec6 .\cf9 \strokec9 lower\cf6 \strokec6 ().\cf9 \strokec9 endswith\cf6 \strokec6 (\cf9 \strokec9 ext\cf6 \strokec6 )\cf9 \strokec9  \cf8 \strokec8 for\cf9 \strokec9  ext \cf8 \strokec8 in\cf9 \strokec9  audio_extensions\cf6 \strokec6 ):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             audio_files\cf6 \strokec6 .\cf9 \strokec9 append\cf6 \strokec6 (\cf9 \strokec9 file\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 if\cf5 \strokec5  \cf8 \strokec8 not\cf5 \strokec5  audio_files\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 No audio files found in current directory.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Supported formats: MP3, WAV, FLAC, M4A, OGG\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 return\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Found \cf12 \strokec12 \{\cf9 \strokec9 len\cf6 \strokec6 (\cf9 \strokec9 audio_files\cf6 \strokec6 )\cf12 \strokec12 \}\cf7 \strokec7  audio files for batch analysis:"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 for\cf5 \strokec5  file \cf8 \strokec8 in\cf5 \strokec5  audio_files\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  - \cf12 \strokec12 \{\cf9 \strokec9 file\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         matcher \cf8 \strokec8 =\cf5 \strokec5  \cf9 \strokec9 SongMatcher\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 for\cf5 \strokec5  i\cf6 \strokec6 ,\cf5 \strokec5  audio_file \cf8 \strokec8 in\cf5 \strokec5  \cf9 \strokec9 enumerate\cf6 \strokec6 (\cf9 \strokec9 audio_files\cf6 \strokec6 [:\cf10 \strokec10 3\cf6 \strokec6 ]):\cf5 \strokec5   
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Limit to first 3 files
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 Analyzing \cf12 \strokec12 \{\cf9 \strokec9 i\cf8 \strokec8 +\cf10 \strokec10 1\cf12 \strokec12 \}\cf7 \strokec7 /\cf12 \strokec12 \{\cf9 \strokec9 min\cf6 \strokec6 (\cf10 \strokec10 3\cf6 \strokec6 ,\cf9 \strokec9  len\cf6 \strokec6 (\cf9 \strokec9 audio_files\cf6 \strokec6 ))\cf12 \strokec12 \}\cf7 \strokec7 : \cf12 \strokec12 \{\cf9 \strokec9 audio_file\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             results \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 analyze_audio_file\cf6 \strokec6 (\cf9 \strokec9 audio_file\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 if\cf5 \strokec5  results\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Generate report for this file
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 base_name \cf8 \strokec8 =\cf5 \strokec5  os\cf6 \strokec6 .\cf5 \strokec5 path\cf6 \strokec6 .\cf9 \strokec9 splitext\cf6 \strokec6 (\cf9 \strokec9 audio_file\cf6 \strokec6 )[\cf10 \strokec10 0\cf6 \strokec6 ]\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 report_file \cf8 \strokec8 =\cf5 \strokec5  \cf8 \strokec8 f\cf7 \strokec7 "batch_report_\cf12 \strokec12 \{\cf5 \strokec5 base_name\cf12 \strokec12 \}\cf7 \strokec7 .txt"\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 matcher\cf6 \strokec6 .\cf9 \strokec9 generate_report\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 ,\cf9 \strokec9  report_file\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Show top match
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 matches \cf8 \strokec8 =\cf5 \strokec5  matcher\cf6 \strokec6 .\cf9 \strokec9 find_best_matches\cf6 \strokec6 (\cf9 \strokec9 results\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf8 \strokec8 if\cf5 \strokec5  matches\cf6 \strokec6 ['\cf7 \strokec7 recommendations\cf6 \strokec6 ']:\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                     top_match \cf8 \strokec8 =\cf5 \strokec5  matches\cf6 \strokec6 ['\cf7 \strokec7 recommendations\cf6 \strokec6 '][\cf10 \strokec10 0\cf6 \strokec6 ]\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                     \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "  Top match: \cf12 \strokec12 \{\cf9 \strokec9 top_match\cf6 \strokec6 ['\cf7 \strokec7 title\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7  - \cf12 \strokec12 \{\cf9 \strokec9 top_match\cf6 \strokec6 ['\cf7 \strokec7 artist\cf6 \strokec6 ']\cf12 \strokec12 \}\cf7 \strokec7  (\cf12 \strokec12 \{\cf9 \strokec9 top_match\cf6 \strokec6 ['\cf7 \strokec7 confidence\cf6 \strokec6 ']\cf8 \strokec8 :.1%\cf12 \strokec12 \}\cf7 \strokec7 )"\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                 \cf8 \strokec8 else\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7   No matches found.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5                     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "Error in batch analysis: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 def\cf5 \strokec5  \cf9 \strokec9 main\cf6 \strokec6 ():\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf6 \strokec6 """\cf7 \strokec7 Run all examples\cf6 \strokec6 """\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 \uc0\u55356 \u57269  Song Frequency Analyzer - Example Usage\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 This script demonstrates various features of the tool.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 Make sure you have set up your .env file with ACRCloud credentials.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Check if .env file exists
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 if\cf5 \strokec5  \cf8 \strokec8 not\cf5 \strokec5  os\cf6 \strokec6 .\cf5 \strokec5 path\cf6 \strokec6 .\cf9 \strokec9 exists\cf6 \strokec6 ('\cf7 \strokec7 .env\cf6 \strokec6 '):\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 \uc0\u9888 \u65039   No .env file found. Some examples may not work without ACRCloud credentials.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7    Copy config.env.example to .env and add your credentials.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf9 \strokec9 print\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     
+\f0\i \cf2 \strokec2 #\cf4 \strokec4  Run examples
+\f1\i0 \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     examples \cf8 \strokec8 =\cf5 \strokec5  \cf6 \strokec6 [\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_1_basic_recording\cf6 \strokec6 ,\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_2_audio_file_analysis\cf6 \strokec6 ,\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_3_frequency_analysis_only\cf6 \strokec6 ,\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_4_acrcloud_search\cf6 \strokec6 ,\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_5_comparison_analysis\cf6 \strokec6 ,\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         example_6_batch_analysis\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf6 \strokec6 ]\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf8 \strokec8 for\cf5 \strokec5  example \cf8 \strokec8 in\cf5 \strokec5  examples\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 try\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 example\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf6 \strokec6 "\cf9 \strokec9  \cf8 \strokec8 +\cf9 \strokec9  \cf6 \strokec6 "\cf7 \strokec7 =\cf6 \strokec6 "\cf8 \strokec8 *\cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 KeyboardInterrupt\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\\n\cf7 \strokec7 \uc0\u10060  Example interrupted by user.\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf8 \strokec8 break\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5         \cf8 \strokec8 except\cf5 \strokec5  \cf13 \strokec13 Exception\cf5 \strokec5  \cf8 \strokec8 as\cf5 \strokec5  e\cf6 \strokec6 :\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 (\cf8 \strokec8 f\cf7 \strokec7 "\cf12 \strokec12 \\n\cf7 \strokec7 \uc0\u10060  Error running example: \cf12 \strokec12 \{\cf9 \strokec9 e\cf12 \strokec12 \}\cf7 \strokec7 "\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5             \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7 =\cf6 \strokec6 "\cf8 \strokec8 *\cf10 \strokec10 60\cf6 \strokec6 )\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf7 \strokec7 \uc0\u9989  All examples completed!\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf12 \strokec12 \\n\cf7 \strokec7 To run the main application:\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\cf5 \cb3 \strokec5     \cf9 \strokec9 print\cf6 \strokec6 ("\cf7 \strokec7   python main.py --interactive\cf6 \strokec6 ")\cf5 \cb1 \strokec5 \
+\
+\pard\pardeftab720\partightenfactor0
+\cf8 \cb3 \strokec8 if\cf5 \strokec5  __name__ \cf8 \strokec8 ==\cf5 \strokec5  \cf6 \strokec6 "\cf7 \strokec7 __main__\cf6 \strokec6 ":\cf5 \cb1 \strokec5 \
+\pard\pardeftab720\partightenfactor0
+\cf5 \cb3 \strokec5     \cf9 \strokec9 main\cf6 \strokec6 ()\cf5 \cb1 \strokec5 \
+\
+}
